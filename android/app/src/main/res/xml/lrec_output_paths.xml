@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Strictly limit FileProvider read grants to durable managed outputs in filesDir/lrec_outputs/out.
+         Never expose cacheDir/lrec_bridge_output or any parent directory. -->
+    <files-path
+        name="lrec_outputs"
+        path="lrec_outputs/out/" />
+</paths>

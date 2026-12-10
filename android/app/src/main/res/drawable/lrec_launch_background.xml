@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/lrec_logo_background" />
+    <item
+        android:drawable="@drawable/lrec_splash_mark"
+        android:gravity="center"
+        android:width="144dp"
+        android:height="144dp" />
+</layer-list>

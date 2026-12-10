@@ -1,0 +1,140 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "5bfffce83c76644644a8d674a74ef75d",
+    "entities": [
+      {
+        "tableName": "attempts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`attemptId` TEXT NOT NULL, `jobId` TEXT NOT NULL, `sourceRef` TEXT NOT NULL, `destinationRef` TEXT NOT NULL, `format` TEXT NOT NULL, `state` TEXT NOT NULL, `stage` TEXT NOT NULL, `revision` INTEGER NOT NULL, `progress` INTEGER, `resultFormat` TEXT, `resultDurationMs` INTEGER, `resultSizeBytes` INTEGER, `resultOutputRef` TEXT, `errorCode` TEXT, `errorMessage` TEXT, `errorStage` TEXT, `sequenceOrder` INTEGER NOT NULL, PRIMARY KEY(`attemptId`))",
+        "fields": [
+          {
+            "fieldPath": "attemptId",
+            "columnName": "attemptId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jobId",
+            "columnName": "jobId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceRef",
+            "columnName": "sourceRef",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "destinationRef",
+            "columnName": "destinationRef",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "format",
+            "columnName": "format",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stage",
+            "columnName": "stage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "progress",
+            "columnName": "progress",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "resultFormat",
+            "columnName": "resultFormat",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "resultDurationMs",
+            "columnName": "resultDurationMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "resultSizeBytes",
+            "columnName": "resultSizeBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "resultOutputRef",
+            "columnName": "resultOutputRef",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "errorCode",
+            "columnName": "errorCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "errorMessage",
+            "columnName": "errorMessage",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "errorStage",
+            "columnName": "errorStage",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sequenceOrder",
+            "columnName": "sequenceOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "attemptId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_attempts_sequenceOrder",
+            "unique": true,
+            "columnNames": [
+              "sequenceOrder"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_attempts_sequenceOrder` ON `${TABLE_NAME}` (`sequenceOrder`)"
+          },
+          {
+            "name": "index_attempts_state_sequenceOrder",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "sequenceOrder"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attempts_state_sequenceOrder` ON `${TABLE_NAME}` (`state`, `sequenceOrder`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5bfffce83c76644644a8d674a74ef75d')"
+    ]
+  }
+}
