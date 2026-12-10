@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -38,12 +39,16 @@ data class AppPreferencesSnapshot(
     val language: AppLanguage = AppLanguage.SYSTEM,
     val setupComplete: Boolean = false,
     val setupSkipped: Boolean = false,
+    val automaticGithubUpdates: Boolean = false,
+    val lastGithubCheckMs: Long = 0,
 ) {
     fun toWireMap(): Map<String, Any> = mapOf(
         "appearance" to appearance.wireValue,
         "language" to language.wireValue,
         "setupComplete" to setupComplete,
         "setupSkipped" to setupSkipped,
+        "automaticGithubUpdates" to automaticGithubUpdates,
+        "lastGithubCheckMs" to lastGithubCheckMs,
     )
 }
 
@@ -59,6 +64,8 @@ class PreferencesRepository(
         val LANGUAGE = stringPreferencesKey("language")
         val SETUP_COMPLETE = booleanPreferencesKey("setup_complete")
         val SETUP_SKIPPED = booleanPreferencesKey("setup_skipped")
+        val AUTOMATIC_GITHUB_UPDATES = booleanPreferencesKey("automatic_github_updates")
+        val LAST_GITHUB_CHECK = longPreferencesKey("last_github_check")
     }
 
     /**
@@ -70,6 +77,8 @@ class PreferencesRepository(
             language = AppLanguage.fromWireOrDefault(prefs[Keys.LANGUAGE]),
             setupComplete = prefs[Keys.SETUP_COMPLETE] ?: false,
             setupSkipped = prefs[Keys.SETUP_SKIPPED] ?: false,
+            automaticGithubUpdates = prefs[Keys.AUTOMATIC_GITHUB_UPDATES] ?: false,
+            lastGithubCheckMs = prefs[Keys.LAST_GITHUB_CHECK] ?: 0,
         )
     }
 
@@ -80,12 +89,16 @@ class PreferencesRepository(
         language: AppLanguage? = null,
         setupComplete: Boolean? = null,
         setupSkipped: Boolean? = null,
+        automaticGithubUpdates: Boolean? = null,
+        lastGithubCheckMs: Long? = null,
     ) {
         dataStore.edit { prefs ->
             appearance?.let { prefs[Keys.APPEARANCE] = it.wireValue }
             language?.let { prefs[Keys.LANGUAGE] = it.wireValue }
             setupComplete?.let { prefs[Keys.SETUP_COMPLETE] = it }
             setupSkipped?.let { prefs[Keys.SETUP_SKIPPED] = it }
+            automaticGithubUpdates?.let { prefs[Keys.AUTOMATIC_GITHUB_UPDATES] = it }
+            lastGithubCheckMs?.let { prefs[Keys.LAST_GITHUB_CHECK] = it }
         }
     }
 

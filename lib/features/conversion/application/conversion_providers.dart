@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,7 +35,7 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
       final preferences = await _channel.invokeMapMethod<String, Object?>(
         'getPreferences',
         const <String, Object?>{},
-      );
+      ).timeout(const Duration(seconds: 2));
       if (!ref.mounted || preferences == null) return;
       state = state.copyWith(
         localeMode: _languageRevision != 0
@@ -50,17 +52,31 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
                 'light' => ThemeMode.light,
                 _ => ThemeMode.system,
               },
+        setupStatus:
+            preferences['setupComplete'] == false &&
+                preferences['setupSkipped'] == false
+            ? AppSetupStatus.welcome
+            : AppSetupStatus.complete,
+        automaticGithubUpdates: preferences['automaticGithubUpdates'] == true,
+        lastGithubCheckMs: preferences['lastGithubCheckMs'] as int? ?? 0,
       );
     } on MissingPluginException {
       // The settings controls remain usable on hosts without the Android plugin.
     } on PlatformException {
       // Keep the current settings if local storage is unavailable.
+    } on TimeoutException {
+      // Make the app available if the preferences channel is slow.
+    } finally {
+      if (ref.mounted && state.setupStatus == AppSetupStatus.loading) {
+        state = state.copyWith(setupStatus: AppSetupStatus.complete);
+      }
     }
   }
 
-  Future<bool> _save(String key, String value) async {
+  Future<bool> _save(String key, Object value) async {
     try {
-      await _channel.invokeMethod<void>('updatePreferences', {key: value});
+      await _channel.invokeMethod<void>('updatePreferences', {key: value})
+          .timeout(const Duration(seconds: 3));
       return true;
     } on MissingPluginException {
       // There is no persistent settings store on this host.
@@ -68,7 +84,31 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
     } on PlatformException {
       // Retain the user's current in-session choice.
       return false;
+    } on TimeoutException {
+      return false;
     }
+  }
+
+  Future<bool> finishSetup({required bool skipped}) async {
+    final stored = await _save(skipped ? 'setupSkipped' : 'setupComplete', true);
+    if (stored && ref.mounted) {
+      state = state.copyWith(setupStatus: AppSetupStatus.complete);
+    }
+    return stored;
+  }
+
+  Future<void> setAutomaticGithubUpdates(bool enabled) async {
+    if (await _save('automaticGithubUpdates', enabled) && ref.mounted) {
+      state = state.copyWith(automaticGithubUpdates: enabled);
+    }
+  }
+
+  Future<bool> recordGithubCheck(int timestamp) async {
+    if (!await _save('lastGithubCheckMs', timestamp) || !ref.mounted) {
+      return false;
+    }
+    state = state.copyWith(lastGithubCheckMs: timestamp);
+    return true;
   }
 
   Future<void> setLocaleMode(AppLocaleMode mode) async {

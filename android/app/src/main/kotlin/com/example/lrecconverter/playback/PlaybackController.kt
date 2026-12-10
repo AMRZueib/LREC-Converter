@@ -113,7 +113,7 @@ internal class PlaybackController(
         }
     }
 
-    fun isPlaybackEnabled(): Boolean =
+    private fun isSyntheticPreviewEnabled(): Boolean =
         (appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
     fun setEventSink(sink: EventChannel.EventSink?) {
@@ -129,18 +129,17 @@ internal class PlaybackController(
     }
 
     fun getCapabilities(): Map<String, Any> {
-        val enabled = isPlaybackEnabled()
         return mapOf(
             PlaybackContract.ARG_VERSION to PlaybackContract.PROTOCOL_VERSION,
-            PlaybackContract.KEY_ENABLED to enabled,
-            PlaybackContract.KEY_SUPPORTS_PREVIEW to enabled,
-            PlaybackContract.KEY_SUPPORTS_OUTPUT to enabled
+            PlaybackContract.KEY_ENABLED to true,
+            PlaybackContract.KEY_SUPPORTS_PREVIEW to isSyntheticPreviewEnabled(),
+            PlaybackContract.KEY_SUPPORTS_OUTPUT to true
         )
     }
 
     fun openPreview(sessionId: String, sourceRef: String, result: MethodChannel.Result) {
-        if (!isPlaybackEnabled()) {
-            result.error(PlaybackContract.ERR_PLAYBACK_DISABLED, "Playback is disabled.", null)
+        if (!isSyntheticPreviewEnabled()) {
+            result.error(PlaybackContract.ERR_PLAYBACK_DISABLED, "Synthetic preview is disabled.", null)
             return
         }
         if (isDisposed) {
@@ -236,10 +235,6 @@ internal class PlaybackController(
     }
 
     fun openOutput(sessionId: String, outputRef: String, result: MethodChannel.Result) {
-        if (!isPlaybackEnabled()) {
-            result.error(PlaybackContract.ERR_PLAYBACK_DISABLED, "Playback is disabled.", null)
-            return
-        }
         if (isDisposed) {
             result.error(PlaybackContract.ERR_PLAYBACK_FAILED, "Playback controller disposed.", null)
             return
@@ -316,10 +311,6 @@ internal class PlaybackController(
     }
 
     fun play(sessionId: String, result: MethodChannel.Result) {
-        if (!isPlaybackEnabled()) {
-            result.error(PlaybackContract.ERR_PLAYBACK_DISABLED, "Playback is disabled.", null)
-            return
-        }
         if (sessionId != activeSessionId) {
             result.success(false)
             return
@@ -419,10 +410,6 @@ internal class PlaybackController(
     }
 
     fun replay(sessionId: String, result: MethodChannel.Result) {
-        if (!isPlaybackEnabled()) {
-            result.error(PlaybackContract.ERR_PLAYBACK_DISABLED, "Playback is disabled.", null)
-            return
-        }
         if (sessionId != activeSessionId) {
             result.success(false)
             return

@@ -1,8 +1,10 @@
 package com.example.lrecconverter
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -14,6 +16,7 @@ import com.example.lrecconverter.importing.LrecImportPlugin
 import com.example.lrecconverter.playback.LrecPlaybackPlugin
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val exportPlugin = ExportPlugin()
@@ -38,6 +41,36 @@ class MainActivity : FlutterActivity() {
         flutterEngine.plugins.add(LrecImportPlugin(LrecBridgePlugin.importRegistry(applicationContext)))
         flutterEngine.plugins.add(LrecPlaybackPlugin())
         flutterEngine.plugins.add(exportPlugin)
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "com.example.lrecconverter/project",
+        ).setMethodCallHandler { call, result ->
+            if (call.method == "installedGithubVersion") {
+                @Suppress("DEPRECATION")
+                val version = if (packageName == "io.github.amrzueib.lrecconverter") {
+                    packageManager.getPackageInfo(packageName, 0).versionName
+                } else null
+                result.success(version)
+                return@setMethodCallHandler
+            }
+            val project = "https://github.com/AMRZueib/LREC-Converter"
+            val url = when (call.method) {
+                "openSource" -> project
+                "openReleases" -> "$project/releases"
+                else -> {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+            }
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                })
+                result.success(true)
+            } catch (_: ActivityNotFoundException) {
+                result.success(false)
+            }
+        }
     }
 
     private fun openConversionNotifications() {

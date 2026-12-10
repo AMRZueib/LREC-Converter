@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lrecconverter/app/github_update_actions.dart';
 import 'package:lrecconverter/features/conversion/application/conversion_providers.dart';
 import 'package:lrecconverter/features/conversion/domain/conversion_models.dart';
 import 'package:lrecconverter/features/conversion/l10n/conversion_l10n.dart';
@@ -17,6 +18,8 @@ class SettingsSheet extends ConsumerWidget {
     final settings = ref.watch(appSettingsProvider);
     final notifier = ref.read(appSettingsProvider.notifier);
     final theme = Theme.of(context);
+    final githubVersion = ref.watch(githubVersionProvider).value;
+    final checking = ref.watch(githubUpdateBusyProvider);
 
     return SafeArea(
       key: ConversionKeys.settingsSheet,
@@ -129,6 +132,33 @@ class SettingsSheet extends ConsumerWidget {
                       : 'Conversion notifications',
                 ),
               ),
+            if (theme.platform == TargetPlatform.android) ...[
+              TextButton.icon(
+                icon: const Icon(Icons.code),
+                onPressed: () => openProjectPage(context, 'openSource'),
+                label: Text(l10n.isArabic ? 'المشروع على GitHub' : 'Source on GitHub'),
+              ),
+              TextButton.icon(
+                icon: const Icon(Icons.open_in_new),
+                onPressed: () => openProjectPage(context, 'openReleases'),
+                label: Text(l10n.isArabic ? 'إصدارات GitHub' : 'GitHub Releases'),
+              ),
+            ],
+            if (githubVersion != null) ...[
+              TextButton.icon(
+                icon: const Icon(Icons.system_update),
+                onPressed: checking
+                    ? null
+                    : () => checkGithubUpdate(context, ref, githubVersion),
+                label: Text(l10n.isArabic ? 'التحقق من تحديث' : 'Check for updates'),
+              ),
+              SwitchListTile(
+                value: settings.automaticGithubUpdates,
+                onChanged: notifier.setAutomaticGithubUpdates,
+                title: Text(l10n.isArabic ? 'التحقق التلقائي من التحديثات' : 'Check for updates automatically'),
+                subtitle: Text(l10n.isArabic ? 'عند فتح التطبيق، مرة يوميًا على الأكثر' : 'On launch, at most once per day'),
+              ),
+            ],
             TextButton(
               onPressed: () => showLicensePage(
                 context: context,

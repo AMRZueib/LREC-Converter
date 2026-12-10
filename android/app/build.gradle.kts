@@ -5,6 +5,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val githubDistribution = providers.gradleProperty("lrecGithubDistribution").orNull == "true"
+
 android {
     namespace = "com.example.lrecconverter"
     compileSdk = 36
@@ -16,8 +18,11 @@ android {
     }
 
     defaultConfig {
-        // Temporary applicationId for local builds; finalize before distributing the first APK.
-        applicationId = "com.example.lrecconverter"
+        applicationId = if (githubDistribution) {
+            "io.github.amrzueib.lrecconverter"
+        } else {
+            "com.example.lrecconverter"
+        }
         minSdk = 26
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
@@ -62,6 +67,10 @@ android {
                 signingConfigs.getByName("debug")
             }
         }
+    }
+
+    if (githubDistribution) {
+        sourceSets.getByName("release").manifest.srcFile("src/githubDistribution/AndroidManifest.xml")
     }
 }
 

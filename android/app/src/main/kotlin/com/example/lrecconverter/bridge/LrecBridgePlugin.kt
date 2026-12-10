@@ -115,6 +115,8 @@ class LrecBridgePlugin(
                         language = (args["language"] as? String)?.let(AppLanguage::fromWireOrDefault),
                         setupComplete = args["setupComplete"] as? Boolean,
                         setupSkipped = args["setupSkipped"] as? Boolean,
+                        automaticGithubUpdates = args["automaticGithubUpdates"] as? Boolean,
+                        lastGithubCheckMs = (args["lastGithubCheckMs"] as? Number)?.toLong(),
                     )
                 }
                 repository.loadSnapshot()

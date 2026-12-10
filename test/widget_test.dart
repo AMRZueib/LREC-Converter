@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lrecconverter/app/app.dart';
+import 'package:lrecconverter/app/github_update_actions.dart';
+import 'package:lrecconverter/app/github_updates.dart';
 import 'package:lrecconverter/features/conversion/domain/conversion_models.dart';
 import 'package:lrecconverter/features/conversion/l10n/conversion_l10n.dart';
 import 'package:lrecconverter/features/conversion/presentation/conversion_keys.dart';
@@ -275,6 +278,11 @@ Future<void> tapVisible(
 
 void main() {
   setUp(() {
+    const settings = MethodChannel(BridgeContractConstants.methodChannelName);
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(settings, (call) async =>
+        call.method == 'getPreferences' ? {'setupComplete': true} : null);
+    addTearDown(() => messenger.setMockMethodCallHandler(settings, null));
     final previousHitTestWarning = WidgetController.hitTestWarningShouldBeFatal;
     WidgetController.hitTestWarningShouldBeFatal = true;
     addTearDown(() {
@@ -311,6 +319,73 @@ void main() {
     await tapVisible(tester, find.byKey(ConversionKeys.navHistory));
     await tester.pumpAndSettle();
     expect(find.byKey(ConversionKeys.historyEmptyState), findsOneWidget);
+  });
+
+  testWidgets('shows the welcome only until first-run setup is saved', (
+    tester,
+  ) async {
+    usePhoneViewport(tester, size: const Size(320, 568));
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    const settings = MethodChannel(BridgeContractConstants.methodChannelName);
+    final flags = <String, Object?>{'setupComplete': false, 'setupSkipped': false};
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(settings, (call) async {
+      if (call.method == 'updatePreferences') {
+        flags.addAll(Map<String, Object?>.from(call.arguments as Map));
+      }
+      return flags;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(settings, null));
+    final bridge = FakeNativeBridgeClient();
+    addTearDown(bridge.dispose);
+
+    await tester.pumpWidget(LrecConverterApp(bridgeClient: bridge));
+    await tester.pumpAndSettle();
+    expect(find.text('Get started'), findsOneWidget);
+    expect(find.byKey(ConversionKeys.navHome), findsNothing);
+    await tapVisible(tester, find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(flags['setupComplete'], isTrue);
+    expect(find.byKey(ConversionKeys.navHome), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(LrecConverterApp(bridgeClient: bridge));
+    await tester.pumpAndSettle();
+    expect(find.text('Get started'), findsNothing);
+    expect(find.byKey(ConversionKeys.navHome), findsOneWidget);
+  });
+
+  testWidgets('manual GitHub check shows the update above settings', (tester) async {
+    usePhoneViewport(tester);
+    final bridge = FakeNativeBridgeClient();
+    addTearDown(bridge.dispose);
+    const projectChannel = MethodChannel('com.example.lrecconverter/project');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    var opened = false;
+    messenger.setMockMethodCallHandler(projectChannel, (call) async {
+      if (call.method == 'installedGithubVersion') return '1.0.0';
+      opened = call.method == 'openReleases';
+      return opened;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(projectChannel, null));
+    final checker = GithubUpdateChecker(transport: (_, _) async => (
+      statusCode: 200,
+      body: '{"draft":false,"prerelease":false,"tag_name":"v1.1.0","assets":[{"name":"LREC-Converter-Android.apk","state":"uploaded"}]}',
+    ));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [githubUpdateCheckerProvider.overrideWithValue(checker)],
+      child: LrecConverterApp(bridgeClient: bridge),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ConversionKeys.settingsButton));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Check for updates'));
+    await tester.pumpAndSettle();
+    expect(find.text('Update 1.1.0 is available'), findsOneWidget);
+    await tester.tap(find.text('View release'));
+    await tester.pumpAndSettle();
+    expect(opened, isTrue);
   });
 
   testWidgets('supports theme switching and Arabic RTL at narrow scale', (

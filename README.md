@@ -1,8 +1,14 @@
 # LREC Converter · محوّل LREC
 
+[English](#english) · [العربية](#العربية)
+
+## English
+
 LREC Converter converts supported LREC screen recordings on Android to MP4 video, MP3 audio, or both. It uses Flutter for the interface and Android's native media APIs for video encoding and playback.
 
-يعمل محوّل LREC على Android ويحوّل التسجيلات المدعومة على الجهاز إلى MP4 أو MP3 أو الصيغتين معًا.
+**[Download the latest APK](https://github.com/AMRZueib/LREC-Converter/releases/latest/download/LREC-Converter-Android.apk)** · [Release notes and SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/latest)
+
+Requires Android 8.0 (API 26) or later. Open the APK on your device and follow Android's installation prompt. Pick **Check for updates** in Settings, or turn on the optional launch check. Conversion runs offline. Update checks contact GitHub for release information.
 
 ## Saving results
 
@@ -10,7 +16,7 @@ Open the completion notification or use **Save results** in History to name and 
 
 ## Development status
 
-Synthetic tests cover document import, TrueSpeech decoding, MP4 and MP3 conversion, playback, cancellation, and queue recovery. The dual-format save flow and folder access were verified on Android 8 and 9 emulators and a physical Android 17 device. The Android package identifier is provisional.
+Synthetic tests cover document import, TrueSpeech decoding, MP4 and MP3 conversion, playback, cancellation, and queue recovery. The dual-format save flow and folder access were verified on Android 8 and 9 emulators and a physical Android 17 device. The GitHub distribution uses the package ID `io.github.amrzueib.lrecconverter`.
 
 ## Build locally
 
@@ -20,8 +26,26 @@ The development build uses Flutter 3.47.9, Android SDK 36, NDK r28c, CMake 3.22.
 2. Set `ANDROID_NDK_HOME` and `FFMPEG_TARBALL`, then run `bash tools/codec/build_ffmpeg_android.sh` to build the needed FFmpeg libraries from source.
 3. Run `flutter pub get`, `flutter analyze` and `flutter test`. Run `flutter build apk --debug` to produce a local test APK.
 
-Use generated fixtures when reporting issues or adding tests. Keep personal recordings and their outputs off public issue trackers.
+For the GitHub release build, use the [build instructions and source notices](THIRD_PARTY_NOTICES.md#github-release-build). Use generated fixtures when reporting issues or adding tests. Keep personal recordings and their outputs off public issue trackers.
 
 ## License
 
 Project source is under [Apache License 2.0](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for the separately licensed dependencies and release checks.
+
+## العربية
+
+يحوّل **محوّل LREC** تسجيلات الشاشة المدعومة إلى فيديو MP4 أو صوت MP3 أو ملفين بالصيغتين. يعمل التحويل على جهازك، ويبقى التسجيل الأصلي كما هو.
+
+**[حمّل أحدث APK مباشرةً](https://github.com/AMRZueib/LREC-Converter/releases/latest/download/LREC-Converter-Android.apk)** · [ملاحظات الإصدار وبصمة SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/latest)
+
+يتطلب التطبيق Android 8.0 أو أحدث. افتح ملف APK على جهازك واتّبع تعليمات التثبيت. من الإعدادات، اختر «التحقق من تحديث» أو فعّل التحقق التلقائي عند فتح التطبيق. يتصل فحص التحديث بـGitHub لقراءة بيانات الإصدار فقط.
+
+### التحويل وحفظ النتيجة
+
+1. اختر تسجيلًا أو أكثر، وحدّد صيغة الإخراج والجودة، ثم ابدأ التحويل.
+2. افتح إشعار اكتمال التحويل أو اضغط «حفظ النتائج» من السجل لتسمية الملفات وحفظها.
+3. تُحفَظ النتائج في `Downloads/LREC` على Android 10 فأحدث. على Android 8 و9 تختار مجلد الحفظ بنفسك. استخدم «فتح المجلد» للانتقال إلى مكان الحفظ.
+
+### بناء المشروع والمساهمة
+
+راجع [خطوات البناء المحلي](#build-locally) و[إشعارات التبعيات](THIRD_PARTY_NOTICES.md). استخدم ملفات اختبار مولَّدة عند الإبلاغ عن خلل، واحتفظ بتسجيلاتك ومخرجاتها على جهازك. كود المشروع مرخّص بموجب [Apache 2.0](LICENSE).

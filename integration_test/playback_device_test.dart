@@ -9,6 +9,8 @@ import 'package:lrecconverter/features/playback/playback_client.dart';
 import 'package:lrecconverter/features/playback/playback_models.dart';
 import 'package:lrecconverter/native_bridge/native_bridge.dart';
 
+import 'fixtures/open_conversion_shell.dart';
+
 Future<void> _pumpUntil(
   WidgetTester tester,
   bool Function() condition, {
@@ -190,6 +192,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(const ProviderScope(child: LrecConverterApp()));
+      await openConversionShell(tester);
 
       final previewKey = find.byKey(
         const ValueKey<String>('preview_synthetic:tone'),
@@ -243,6 +246,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(const ProviderScope(child: LrecConverterApp()));
+      await openConversionShell(tester);
       await _pumpUntil(
         tester,
         () => find

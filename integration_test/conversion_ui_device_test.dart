@@ -5,6 +5,8 @@ import 'package:lrecconverter/app/app.dart';
 import 'package:lrecconverter/features/conversion/domain/conversion_models.dart';
 import 'package:lrecconverter/features/conversion/presentation/conversion_keys.dart';
 
+import 'fixtures/open_conversion_shell.dart';
+
 Future<void> _pumpUntilFound(
   WidgetTester tester,
   Finder finder, {
@@ -107,6 +109,7 @@ void main() {
       tester.platformDispatcher.localeTestValue = const Locale('en');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
       await tester.pumpWidget(const LrecConverterApp());
+      await openConversionShell(tester);
 
       // Wait for capabilities load to finish on Home.
       await _pumpUntilFound(

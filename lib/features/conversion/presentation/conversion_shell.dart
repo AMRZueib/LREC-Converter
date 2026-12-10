@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lrecconverter/app/github_update_actions.dart';
 import 'package:lrecconverter/features/conversion/application/conversion_controller.dart';
 import 'package:lrecconverter/features/conversion/application/conversion_providers.dart';
 import 'package:lrecconverter/features/conversion/domain/conversion_models.dart';
@@ -38,7 +39,16 @@ class _ConversionShellState extends ConsumerState<ConversionShell>
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _openPendingCompletion();
+      if (mounted) _checkGithubOnLaunch();
     });
+  }
+
+  Future<void> _checkGithubOnLaunch() async {
+    if (!ref.read(appSettingsProvider).automaticGithubUpdates) return;
+    final version = await ref.read(githubVersionProvider.future);
+    if (mounted && version != null) {
+      await checkGithubUpdate(context, ref, version, automatic: true);
+    }
   }
 
   @override

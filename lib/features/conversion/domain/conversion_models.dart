@@ -62,21 +62,38 @@ enum AppLocaleMode {
   };
 }
 
-/// Session-only app settings state.
+enum AppSetupStatus { loading, welcome, complete }
+
+/// Settings backed by the local Android preferences bridge.
 @immutable
 class AppSettingsState {
   const AppSettingsState({
     this.localeMode = AppLocaleMode.system,
     this.themeMode = ThemeMode.system,
+    this.setupStatus = AppSetupStatus.loading,
+    this.automaticGithubUpdates = false,
+    this.lastGithubCheckMs = 0,
   });
 
   final AppLocaleMode localeMode;
   final ThemeMode themeMode;
+  final AppSetupStatus setupStatus;
+  final bool automaticGithubUpdates;
+  final int lastGithubCheckMs;
 
-  AppSettingsState copyWith({AppLocaleMode? localeMode, ThemeMode? themeMode}) {
+  AppSettingsState copyWith({
+    AppLocaleMode? localeMode,
+    ThemeMode? themeMode,
+    AppSetupStatus? setupStatus,
+    bool? automaticGithubUpdates,
+    int? lastGithubCheckMs,
+  }) {
     return AppSettingsState(
       localeMode: localeMode ?? this.localeMode,
       themeMode: themeMode ?? this.themeMode,
+      setupStatus: setupStatus ?? this.setupStatus,
+      automaticGithubUpdates: automaticGithubUpdates ?? this.automaticGithubUpdates,
+      lastGithubCheckMs: lastGithubCheckMs ?? this.lastGithubCheckMs,
     );
   }
 }
