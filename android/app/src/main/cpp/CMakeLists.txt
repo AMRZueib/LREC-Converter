@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(lrec_mp3 LANGUAGES C)
 
+if(ANDROID)
+    # Build IDs include debug paths before Gradle strips the libraries.
+    get_filename_component(LREC_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../.." ABSOLUTE)
+    add_compile_options(
+        "-ffile-prefix-map=${LREC_SOURCE_ROOT}=/lrec-source"
+        "-fdebug-compilation-dir=/lrec-build"
+    )
+endif()
+
 set(LREC_MP3_ENCODER "lame" CACHE STRING "MP3 encoder for this local build")
 if(LREC_MP3_ENCODER STREQUAL "shine")
     include(shine.cmake)

@@ -9,6 +9,7 @@ set -euo pipefail
 # Optional environment variables:
 #   FFMPEG_VERSION     Default: 8.1.4
 #   FFMPEG_TARBALL     Path to local verified ffmpeg-${FFMPEG_VERSION}.tar.xz
+#   FFMPEG_SOURCE_DIR  Pre-extracted source verified by the packaging recipe
 #   FFMPEG_SHA256      Optional SHA-256 override, required for a different version
 #   API_LEVEL          Default: 26 (matches Android minSdk 26)
 #   ABIS               Default: "arm64-v8a armeabi-v7a x86_64"
@@ -32,7 +33,7 @@ if [[ -z "${ANDROID_NDK_HOME:-}" || ! -d "${ANDROID_NDK_HOME}" ]]; then
   exit 1
 fi
 
-if [[ -z "${FFMPEG_TARBALL:-}" || ! -f "${FFMPEG_TARBALL}" ]]; then
+if [[ -z "${FFMPEG_SOURCE_DIR:-}" && ( -z "${FFMPEG_TARBALL:-}" || ! -f "${FFMPEG_TARBALL}" ) ]]; then
   cat >&2 <<EOF
 ERROR: Provide FFMPEG_TARBALL pointing to the locally downloaded official tarball:
   https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz
@@ -42,7 +43,11 @@ EOF
   exit 1
 fi
 
-if [[ -n "${FFMPEG_SHA256:-}" ]]; then
+if [[ -n "${FFMPEG_SOURCE_DIR:-}" ]]; then
+  SRC_DIR="$(cd "${FFMPEG_SOURCE_DIR}" && pwd)"
+  test -f "${SRC_DIR}/configure"
+  test "$(<"${SRC_DIR}/RELEASE")" = "${FFMPEG_VERSION}"
+elif [[ -n "${FFMPEG_SHA256:-}" ]]; then
   echo "${FFMPEG_SHA256}  ${FFMPEG_TARBALL}" | sha256sum -c -
 else
   echo "Set FFMPEG_SHA256 for the selected FFmpeg release." >&2
@@ -65,8 +70,10 @@ if [[ ! -d "${TOOLCHAIN}" ]]; then
   exit 1
 fi
 
-mkdir -p "${SRC_DIR}"
-tar -xf "${FFMPEG_TARBALL}" -C "${SRC_DIR}" --strip-components=1
+if [[ -z "${FFMPEG_SOURCE_DIR:-}" ]]; then
+  mkdir -p "${SRC_DIR}"
+  tar -xf "${FFMPEG_TARBALL}" -C "${SRC_DIR}" --strip-components=1
+fi
 
 build_abi() {
   local abi="$1"
@@ -109,7 +116,7 @@ build_abi() {
   pushd "${abi_build}" >/dev/null
 
   "${SRC_DIR}/configure" \
-    --prefix="${abi_prefix}" \
+    --prefix=/ \
     --target-os=android \
     --arch="${arch}" \
     --cpu="${cpu}" \
@@ -145,7 +152,7 @@ build_abi() {
     --extra-ldflags="-Wl,-z,max-page-size=16384"
 
   make -j"${JOBS:-6}"
-  make install
+  make install DESTDIR="${abi_prefix}"
   popd >/dev/null
 
   local output="${ANDROID_LIBS_OUT}/${abi}"
