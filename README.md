@@ -28,9 +28,13 @@ The development build uses Flutter 3.47.9, Android SDK 36, NDK r28c, CMake 3.22.
 
 For the GitHub release build, use the [build instructions and source notices](THIRD_PARTY_NOTICES.md#github-release-build). Use generated fixtures when reporting issues or adding tests. Keep personal recordings and their outputs off public issue trackers.
 
+### F-Droid build
+
+The F-Droid variant uses the separate package ID `io.github.amrzueib.lrecconverter.fdroid` and is configured for F-Droid-managed signing. The build recipe produces an unsigned APK. Conversion runs offline, and F-Droid will handle updates if the app is included. [Local build instructions](tools/fdroid/README.md)
+
 ## License
 
-Project source is under [Apache License 2.0](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for the separately licensed dependencies and release checks.
+Project source and the original project logo are under Apache License 2.0. [License](LICENSE) · [Logo attribution](assets/branding/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## العربية
 
@@ -48,4 +52,6 @@ Project source is under [Apache License 2.0](LICENSE). See [Third-party notices]
 
 ### بناء المشروع والمساهمة
 
-راجع [خطوات البناء المحلي](#build-locally) و[إشعارات التبعيات](THIRD_PARTY_NOTICES.md). استخدم ملفات اختبار مولَّدة عند الإبلاغ عن خلل، واحتفظ بتسجيلاتك ومخرجاتها على جهازك. كود المشروع مرخّص بموجب [Apache 2.0](LICENSE).
+تستخدم قناة F-Droid معرّف الحزمة المستقل `io.github.amrzueib.lrecconverter.fdroid`، وتنتج وصفتها APK غير موقّع. يتولى F-Droid التوقيع والتحديث عند الإدراج. [خطوات البناء المحلي](tools/fdroid/README.md)
+
+استخدم ملفات اختبار مولَّدة عند الإبلاغ عن خلل، واحتفظ بتسجيلاتك ومخرجاتها على جهازك. كود المشروع والشعار الأصلي مرخّصان بموجب Apache 2.0. [الرخصة](LICENSE) · [توثيق الشعار](assets/branding/README.md) · [إشعارات التبعيات](THIRD_PARTY_NOTICES.md)

@@ -39,6 +39,7 @@ migrate_working_dir/
 /ADR-002-LREC-Decoder.ar.md
 /Batch-01-Delivery-Report.ar.md
 /Local-LREC-Sync-Verification.ar.md
+/tools/fdroid/metadata.draft.yml
 *.[Ll][Rr][Ee][Cc]
 *.mp3
 *.mp4

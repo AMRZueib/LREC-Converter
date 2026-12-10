@@ -1,0 +1,5 @@
+LREC Converter converts supported LREC screen recordings on your Android device. Select one or more files and choose MP4 for video, MP3 for audio, or both for two separate files.
+
+Track your conversions in the queue, cancel individual tasks, and play completed results inside the app. Open the completion notification or conversion history to name and save the results.
+
+On Android 10 and newer, results are saved in Downloads/LREC. On Android 8 and 9, you choose a folder with Android’s file picker. The original recording stays in its original location. Conversion works offline.

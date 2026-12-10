@@ -6,8 +6,10 @@ import 'package:lrecconverter/features/conversion/application/conversion_provide
 import 'package:lrecconverter/features/conversion/l10n/conversion_l10n.dart';
 
 const _projectChannel = MethodChannel('com.example.lrecconverter/project');
+const fdroidDistribution = bool.fromEnvironment('LREC_FDROID');
 
 final githubVersionProvider = FutureProvider<String?>((ref) async {
+  if (fdroidDistribution) return null;
   try {
     return await _projectChannel.invokeMethod<String>('installedGithubVersion');
   } on MissingPluginException {

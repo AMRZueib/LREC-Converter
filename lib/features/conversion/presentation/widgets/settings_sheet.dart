@@ -138,11 +138,12 @@ class SettingsSheet extends ConsumerWidget {
                 onPressed: () => openProjectPage(context, 'openSource'),
                 label: Text(l10n.isArabic ? 'المشروع على GitHub' : 'Source on GitHub'),
               ),
-              TextButton.icon(
-                icon: const Icon(Icons.open_in_new),
-                onPressed: () => openProjectPage(context, 'openReleases'),
-                label: Text(l10n.isArabic ? 'إصدارات GitHub' : 'GitHub Releases'),
-              ),
+              if (!fdroidDistribution)
+                TextButton.icon(
+                  icon: const Icon(Icons.open_in_new),
+                  onPressed: () => openProjectPage(context, 'openReleases'),
+                  label: Text(l10n.isArabic ? 'إصدارات GitHub' : 'GitHub Releases'),
+                ),
             ],
             if (githubVersion != null) ...[
               TextButton.icon(

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Copyright 2026 AMRZueib. SPDX-License-Identifier: Apache-2.0 -->
   <defs>
     <radialGradient id="lrecGradient" gradientUnits="userSpaceOnUse" cx="512" cy="512" r="205">
       <stop offset="0%" stop-color="#00D4F5" />

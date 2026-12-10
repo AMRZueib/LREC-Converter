@@ -6,6 +6,8 @@ plugins {
 }
 
 val githubDistribution = providers.gradleProperty("lrecGithubDistribution").orNull == "true"
+val fdroidDistribution = providers.gradleProperty("lrecFdroidDistribution").orNull == "true"
+require(!(githubDistribution && fdroidDistribution)) { "Choose one Android distribution." }
 
 android {
     namespace = "com.example.lrecconverter"
@@ -18,10 +20,10 @@ android {
     }
 
     defaultConfig {
-        applicationId = if (githubDistribution) {
-            "io.github.amrzueib.lrecconverter"
-        } else {
-            "com.example.lrecconverter"
+        applicationId = when {
+            githubDistribution -> "io.github.amrzueib.lrecconverter"
+            fdroidDistribution -> "io.github.amrzueib.lrecconverter.fdroid"
+            else -> "com.example.lrecconverter"
         }
         minSdk = 26
         targetSdk = 36
