@@ -36,7 +36,13 @@ if [[ "$mode" != build ]]; then
     pub_options+=(--offline)
   fi
   flutter pub get "${pub_options[@]}"
-  rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+  # Keep Flutter's release registry for engine startup, without test plugins.
+  registry=android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+  test -s "$registry"
+  if grep -Eq 'integration_test|IntegrationTestPlugin' "$registry"; then
+    echo 'Test plugin in Android release registry' >&2
+    exit 1
+  fi
 fi
 [[ "$mode" != prepare ]] || exit 0
 

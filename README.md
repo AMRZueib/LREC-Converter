@@ -10,6 +10,8 @@ LREC Converter converts supported LREC screen recordings on Android to MP4 video
 
 Requires Android 8.0 (API 26) or later. Open the APK on your device and follow Android's installation prompt. Pick **Check for updates** in Settings, or turn on the optional launch check. Conversion runs offline. Update checks contact GitHub for release information.
 
+**If installation fails**, download `LREC-Converter-Android.apk` directly from the release and compare its SHA-256 with `SHA256SUMS.txt`. Open the completed file in Downloads. If Android refuses it, keep the exact error text, device model, Android version and whether this was an update. Please omit personal files and recordings from reports.
+
 ## Saving results
 
 Open the completion notification or use **Save results** in History to name and save the converted files. Android 10 and newer saves to `Downloads/LREC`. Android 8 and 9 ask you to choose a folder. The **Open folder** action opens the saved location.
@@ -41,6 +43,8 @@ Project source and the original project logo are under Apache License 2.0. [Lice
 يحوّل **محوّل LREC** تسجيلات الشاشة المدعومة إلى فيديو MP4 أو صوت MP3 أو ملفين بالصيغتين. يعمل التحويل على جهازك، ويبقى التسجيل الأصلي كما هو.
 
 **[حمّل أحدث APK مباشرةً](https://github.com/AMRZueib/LREC-Converter/releases/latest/download/LREC-Converter-Android.apk)** · [ملاحظات الإصدار وبصمة SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/latest)
+
+**إذا تعذّر التثبيت**، نزّل ملف `LREC-Converter-Android.apk` مباشرة من صفحة الإصدار وقارن بصمته مع `SHA256SUMS.txt`. افتح الملف من التنزيلات بعد اكتماله. إذا رفضه النظام، احتفظ بنص الرسالة وطراز الجهاز وإصدار Android واذكر إن كان التثبيت تحديثًا. تجنّب إرفاق التسجيلات أو الملفات الشخصية بالبلاغ.
 
 يتطلب التطبيق Android 8.0 أو أحدث. افتح ملف APK على جهازك واتّبع تعليمات التثبيت. من الإعدادات، اختر «التحقق من تحديث» أو فعّل التحقق التلقائي عند فتح التطبيق. يتصل فحص التحديث بـGitHub لقراءة بيانات الإصدار فقط.
 
