@@ -8,9 +8,9 @@
 
 حوّل تسجيلات الشاشة المدعومة بصيغة `.lrec` إلى فيديو تشاهده أو ملف صوتي تستمع إليه. يجري التحويل **على جهازك دون اتصال بالإنترنت**، ويبقى التسجيل الأصلي كما هو.
 
-**[⬇ تحميل التطبيق الموقّع v1.0.2](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk)**
+**[⬇ تحميل أحدث ملف APK موقّع](https://amrzueib.github.io/LREC-Converter/)**
 
-<span dir="ltr">59.52 MB</span> · [SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256) · [ملاحظات الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2)
+[SHA-256](https://amrzueib.github.io/LREC-Converter/?sha256) · [ملاحظات الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/latest)
 
 يعمل على Android 8.0 فأحدث · يدعم العربية والإنجليزية · يتوفر بمظهر فاتح وداكن
 
@@ -45,7 +45,7 @@
 <details>
 <summary>ماذا أفعل إذا توقّف التنزيل أو رفض النظام التثبيت؟</summary>
 
-إذا عرض المتصفح نسبة 100% ولم يظهر خيار الفتح، انتظر حتى يكتمل حفظ الملف. إذا ظلّ التنزيل معلّقًا، افتح [صفحة الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2) في تبويب كامل بالمتصفّح وأعد المحاولة. يمكنك مقارنة بصمة الملف المكتمل مع [البصمة المنشورة](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256).
+إذا عرض المتصفح نسبة 100% ولم يظهر خيار الفتح، انتظر حتى يكتمل حفظ الملف. إذا ظلّ التنزيل معلّقًا، افتح [صفحة الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/latest) في تبويب كامل بالمتصفّح وأعد المحاولة. يمكنك مقارنة بصمة الملف المكتمل مع [البصمة المنشورة](https://amrzueib.github.io/LREC-Converter/?sha256).
 
 إذا رفض Android التثبيت، أرسل [بلاغًا بالمشكلة](https://github.com/AMRZueib/LREC-Converter/issues/new) يتضمن نص الرسالة وطراز الجهاز وإصدار Android والمتصفّح، واذكر إن كان هذا أول تثبيت أو تحديثًا لنسخة سابقة. تجنّب إرفاق تسجيلاتك أو الملفات الناتجة عنها.
 

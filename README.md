@@ -6,9 +6,9 @@
 
 Turn a supported `.lrec` screen recording into a video you can watch or an audio file you can listen to. Conversion runs **offline on your Android device** and leaves the original recording untouched.
 
-**[⬇ Download signed APK v1.0.2](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk)**
+**[⬇ Download the latest signed APK](https://amrzueib.github.io/LREC-Converter/)**
 
-59.52 MB · [SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256) · [Release notes](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2)
+[SHA-256](https://amrzueib.github.io/LREC-Converter/?sha256) · [Release notes](https://github.com/AMRZueib/LREC-Converter/releases/latest)
 
 Android 8.0 or later · Arabic and English · Light and dark themes
 
@@ -43,7 +43,7 @@ Open the completed APK in Downloads and follow the Android installer. To check f
 <details>
 <summary>Download stuck or installation refused?</summary>
 
-If the browser still shows 100% without offering **Open**, wait for the download to finish. If it stays pending, retry from the [release page](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2) in a full browser tab. Compare the finished file with the [published SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256).
+If the browser still shows 100% without offering **Open**, wait for the download to finish. If it stays pending, retry from the [release page](https://github.com/AMRZueib/LREC-Converter/releases/latest) in a full browser tab. Compare the finished file with the [published SHA-256](https://amrzueib.github.io/LREC-Converter/?sha256).
 
 If Android refuses the file, [report the exact message](https://github.com/AMRZueib/LREC-Converter/issues/new) with your device model, Android version, browser and whether this was a new install or an update. Leave out personal recordings and converted files.
 
