@@ -1,4 +1,4 @@
-![LREC Converter for Android by AMR](docs/images/banner.svg)
+![LREC Converter for Android](docs/images/banner.svg)
 
 <p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a></p>
 
@@ -6,15 +6,21 @@
 
 Turn a supported `.lrec` screen recording into a video you can watch or an audio file you can listen to. Conversion runs **offline on your Android device** and leaves the original recording untouched.
 
-**[⬇ Download the signed APK · v1.0.2 · 59.52 MB](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk)** &nbsp; · &nbsp; [SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256) &nbsp; · &nbsp; [Release notes](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2)
+**[⬇ Download signed APK v1.0.2](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk)**
+
+59.52 MB · [SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256) · [Release notes](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2)
 
 Android 8.0 or later · Arabic and English · Light and dark themes
 
 ## 📱 Inside the app
 
-| Welcome | Choose an output | Settings |
-| :---: | :---: | :---: |
-| ![Welcome screen explaining offline conversion](docs/images/welcome-en.png) | ![Home screen with MP4 selected](docs/images/home-en.png) | ![Language, theme, notifications and update settings](docs/images/settings-en.png) |
+<p align="center" dir="ltr">
+  <a href="docs/images/welcome-en.png"><img src="docs/images/welcome-en.png" width="31%" alt="Welcome screen explaining offline conversion"></a>
+  <a href="docs/images/home-en.png"><img src="docs/images/home-en.png" width="31%" alt="Home screen with MP4 selected"></a>
+  <a href="docs/images/settings-en.png"><img src="docs/images/settings-en.png" width="31%" alt="Language, theme, notifications and update settings"></a>
+</p>
+
+Welcome, output selection and settings. Select an image to enlarge it.
 
 ## 🎧 Choose your files
 
@@ -77,4 +83,8 @@ Use synthetic fixtures for tests and bug reports. The signed GitHub release uses
 
 ---
 
-**[AMRZueib](https://github.com/AMRZueib)** · [Apache 2.0 source license](LICENSE) · [App logo](assets/branding/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Apache 2.0 source license](LICENSE) · [App logo](assets/branding/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+<p align="center">
+  <a href="https://github.com/AMRZueib"><img src="docs/images/amr.svg" width="96" height="96" alt="Visit AMRZueib on GitHub"></a>
+</p>

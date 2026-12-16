@@ -1,4 +1,4 @@
-![محوّل LREC لنظام Android من AMR](docs/images/banner.svg)
+![محوّل LREC لنظام Android](docs/images/banner.svg)
 
 <p align="center"><a href="README.md">English</a> · <strong>العربية</strong></p>
 
@@ -8,15 +8,21 @@
 
 حوّل تسجيلات الشاشة المدعومة بصيغة `.lrec` إلى فيديو تشاهده أو ملف صوتي تستمع إليه. يجري التحويل **على جهازك دون اتصال بالإنترنت**، ويبقى التسجيل الأصلي كما هو.
 
-**[⬇ تحميل التطبيق الموقّع · v1.0.2 · 59.52 ميغابايت](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk)** · [بصمة SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256) · [ملاحظات الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2)
+**[⬇ تحميل التطبيق الموقّع v1.0.2](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk)**
+
+<span dir="ltr">59.52 MB</span> · [SHA-256](https://github.com/AMRZueib/LREC-Converter/releases/download/v1.0.2/LREC-Converter-Android-v1.0.2.apk.sha256) · [ملاحظات الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/tag/v1.0.2)
 
 يعمل على Android 8.0 فأحدث · يدعم العربية والإنجليزية · يتوفر بمظهر فاتح وداكن
 
 ## 📱 جولة في التطبيق
 
-| الترحيب | اختيار الصيغة | الإعدادات |
-| :---: | :---: | :---: |
-| ![شاشة الترحيب وشرح التحويل دون اتصال](docs/images/welcome-ar.png) | ![الرئيسية بعد تحديد صيغة الفيديو](docs/images/home-ar.png) | ![إعدادات اللغة والمظهر والإشعارات والتحديث](docs/images/settings-ar.png) |
+<p align="center" dir="rtl">
+  <a href="docs/images/welcome-ar.png"><img src="docs/images/welcome-ar.png" width="31%" alt="شاشة الترحيب وشرح التحويل دون اتصال"></a>
+  <a href="docs/images/home-ar.png"><img src="docs/images/home-ar.png" width="31%" alt="الرئيسية بعد تحديد صيغة الفيديو"></a>
+  <a href="docs/images/settings-ar.png"><img src="docs/images/settings-ar.png" width="31%" alt="إعدادات اللغة والمظهر والإشعارات والتحديث"></a>
+</p>
+
+الترحيب، اختيار الصيغة، والإعدادات. اضغط على أي صورة لتكبيرها.
 
 ## 🎧 أيّ صيغة تناسبك؟
 
@@ -83,6 +89,10 @@ flutter build apk --debug
 
 ---
 
-**[AMRZueib](https://github.com/AMRZueib)** · [ترخيص الكود Apache 2.0](LICENSE) · [شعار التطبيق](assets/branding/README.md) · [تراخيص المكتبات](THIRD_PARTY_NOTICES.md)
+[ترخيص الكود Apache 2.0](LICENSE) · [شعار التطبيق](assets/branding/README.md) · [تراخيص المكتبات](THIRD_PARTY_NOTICES.md)
 
 </div>
+
+<p align="center">
+  <a href="https://github.com/AMRZueib"><img src="docs/images/amr.svg" width="96" height="96" alt="زيارة حساب AMRZueib على GitHub"></a>
+</p>
