@@ -88,6 +88,9 @@ flutter build apk --debug
 </details>
 
 ---
+## رسالة من صاحب المشروع
+
+> استعمل البرنامج فيما يرضي الله.
 
 [ترخيص الكود Apache 2.0](LICENSE) · [شعار التطبيق](assets/branding/README.md) · [تراخيص المكتبات](THIRD_PARTY_NOTICES.md)
 
