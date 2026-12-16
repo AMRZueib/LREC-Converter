@@ -76,9 +76,6 @@ flutter analyze
 flutter test
 flutter build apk --debug
 ```
-## رسالة من صاحب المشروع
-
-> استعمل البرنامج فيما يرضي الله.
 
 Use synthetic fixtures for tests and bug reports. The signed GitHub release uses a [separate build procedure](THIRD_PARTY_NOTICES.md#github-release-build).
 
