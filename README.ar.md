@@ -1,18 +1,22 @@
 ![محوّل LREC لنظام Android](docs/images/lrec-header.svg)
 
-<p align="center"><a href="README.md">English</a> · <strong>العربية</strong></p>
+<p align="center" dir="rtl">
+  <strong>حوّل تسجيلات LREC إلى فيديو MP4 أو صوت MP3 أو كليهما.</strong><br>
+  يعمل التحويل على جهازك دون اتصال بالإنترنت، ويبقى الملف الأصلي كما هو.
+</p>
+
+<p align="center" dir="ltr">
+  <a href="https://github.com/AMRZueib/LREC-Converter/releases/latest"><img alt="أحدث إصدار مستقر" src="https://img.shields.io/github/v/release/AMRZueib/LREC-Converter?label=Release&amp;color=3949ab"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-13795b?logo=android&amp;logoColor=white">
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-48576b"></a>
+</p>
+
+<p align="center" dir="rtl">
+  <strong><a href="https://amrzueib.github.io/LREC-Converter/">تحميل تطبيق أندرويد الموقّع (APK)</a></strong> · <a href="https://amrzueib.github.io/LREC-Converter/?sha256">SHA-256</a><br>
+  <a href="https://github.com/AMRZueib/LREC-Converter/releases/latest">ملاحظات الإصدار</a> · <a href="https://github.com/AMRZueib/LREC-Converter/issues/new">إبلاغ عن مشكلة</a> · <a href="#privacy">الخصوصية</a> · <a href="README.md">English</a>
+</p>
 
 <div dir="rtl">
-
-# محوّل LREC
-
-حوّل تسجيلات الشاشة المدعومة بصيغة `.lrec` إلى فيديو تشاهده أو ملف صوتي تستمع إليه. يجري التحويل **على جهازك دون اتصال بالإنترنت**، ويبقى التسجيل الأصلي كما هو.
-
-**[⬇ تحميل أحدث ملف APK موقّع](https://amrzueib.github.io/LREC-Converter/)**
-
-[SHA-256](https://amrzueib.github.io/LREC-Converter/?sha256) · [ملاحظات الإصدار](https://github.com/AMRZueib/LREC-Converter/releases/latest)
-
-يعمل على Android 8.0 فأحدث · يدعم العربية والإنجليزية · يتوفر بمظهر فاتح وداكن
 
 ## 📱 جولة في التطبيق
 
@@ -40,7 +44,7 @@
 
 ## 📦 التثبيت والتحديث
 
-افتح ملف APK من التنزيلات بعد اكتماله واتّبع تعليمات Android. للتحقق من صدور نسخة جديدة، افتح **الإعدادات** واضغط **التحقق من تحديث**. إذا فعّلت التحقق التلقائي، يتصل التطبيق بموقع GitHub عند الفتح مرة واحدة يوميًا على الأكثر. تبقى تسجيلاتك على الجهاز.
+يدعم التطبيق العربية والإنجليزية والمظهرين الفاتح والداكن. افتح ملف APK من التنزيلات بعد اكتماله واتّبع تعليمات Android. للتحقق من صدور نسخة جديدة، افتح **الإعدادات** واضغط **التحقق من تحديث**. إذا فعّلت التحقق التلقائي، يتصل التطبيق بموقع GitHub عند الفتح مرة واحدة يوميًا على الأكثر.
 
 <details>
 <summary>ماذا أفعل إذا توقّف التنزيل أو رفض النظام التثبيت؟</summary>
@@ -50,6 +54,12 @@
 إذا رفض Android التثبيت، أرسل [بلاغًا بالمشكلة](https://github.com/AMRZueib/LREC-Converter/issues/new) يتضمن نص الرسالة وطراز الجهاز وإصدار Android والمتصفّح، واذكر إن كان هذا أول تثبيت أو تحديثًا لنسخة سابقة. تجنّب إرفاق تسجيلاتك أو الملفات الناتجة عنها.
 
 </details>
+
+<a name="privacy"></a>
+
+## 🔒 الخصوصية
+
+تُفكّ تسجيلاتك وتُحوّل على الجهاز. عند فحص التحديثات، تتصل نسخة GitHub بخدمة GitHub عبر HTTPS لمعرفة أحدث إصدار، دون إرسال تسجيلاتك أو أسماء ملفاتك. يمكنك إيقاف الفحص التلقائي من الإعدادات.
 
 ## 🗓 سجل الإصدارات
 
@@ -88,6 +98,7 @@ flutter build apk --debug
 </details>
 
 ---
+
 ## رسالة من صاحب المشروع
 
 > استعمل البرنامج فيما يرضي الله.

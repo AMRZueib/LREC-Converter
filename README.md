@@ -1,16 +1,20 @@
 ![LREC Converter for Android](docs/images/lrec-header.svg)
 
-<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a></p>
+<p align="center" dir="ltr">
+  <strong>Convert LREC recordings to MP4, MP3 or both.</strong><br>
+  Conversion runs offline on your device and keeps the original file intact.
+</p>
 
-# LREC Converter
+<p align="center" dir="ltr">
+  <a href="https://github.com/AMRZueib/LREC-Converter/releases/latest"><img alt="Latest stable release" src="https://img.shields.io/github/v/release/AMRZueib/LREC-Converter?label=Release&amp;color=3949ab"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-13795b?logo=android&amp;logoColor=white">
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-48576b"></a>
+</p>
 
-Turn a supported `.lrec` screen recording into a video you can watch or an audio file you can listen to. Conversion runs **offline on your Android device** and leaves the original recording untouched.
-
-**[⬇ Download the latest signed APK](https://amrzueib.github.io/LREC-Converter/)**
-
-[SHA-256](https://amrzueib.github.io/LREC-Converter/?sha256) · [Release notes](https://github.com/AMRZueib/LREC-Converter/releases/latest)
-
-Android 8.0 or later · Arabic and English · Light and dark themes
+<p align="center" dir="ltr">
+  <strong><a href="https://amrzueib.github.io/LREC-Converter/">Download signed Android APK</a></strong> · <a href="https://amrzueib.github.io/LREC-Converter/?sha256">SHA-256</a><br>
+  <a href="https://github.com/AMRZueib/LREC-Converter/releases/latest">Release notes</a> · <a href="https://github.com/AMRZueib/LREC-Converter/issues/new">Report an issue</a> · <a href="#privacy">Privacy</a> · <a href="README.ar.md">العربية</a>
+</p>
 
 ## 📱 Inside the app
 
@@ -38,7 +42,7 @@ On **Android 10 and later**, look in the **LREC** folder under Downloads. On **A
 
 ## 📦 Install and update
 
-Open the completed APK in Downloads and follow the Android installer. To check for a newer GitHub release, use **Settings → Check for updates**. The optional launch check contacts GitHub at most once a day. Recordings stay on the device.
+The app supports Arabic and English and offers light and dark themes. Open the completed APK in Downloads and follow the Android installer. To check for a newer GitHub release, use **Settings → Check for updates**. The optional launch check contacts GitHub at most once a day.
 
 <details>
 <summary>Download stuck or installation refused?</summary>
@@ -48,6 +52,12 @@ If the browser still shows 100% without offering **Open**, wait for the download
 If Android refuses the file, [report the exact message](https://github.com/AMRZueib/LREC-Converter/issues/new) with your device model, Android version, browser and whether this was a new install or an update. Leave out personal recordings and converted files.
 
 </details>
+
+<a name="privacy"></a>
+
+## 🔒 Privacy
+
+Your recordings are decoded and converted on your device. When you check for updates, the GitHub edition requests the latest release over HTTPS without sending recordings or file names. You can turn off automatic checks in Settings.
 
 ## 🗓 Release history
 
