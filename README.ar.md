@@ -1,4 +1,4 @@
-![محوّل LREC لنظام Android](docs/images/banner.svg)
+![محوّل LREC لنظام Android](docs/images/lrec-header.svg)
 
 <p align="center"><a href="README.md">English</a> · <strong>العربية</strong></p>
 

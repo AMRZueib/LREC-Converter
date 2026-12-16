@@ -1,4 +1,4 @@
-![LREC Converter for Android](docs/images/banner.svg)
+![LREC Converter for Android](docs/images/lrec-header.svg)
 
 <p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a></p>
 
